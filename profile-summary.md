@@ -1,0 +1,1 @@
+I built a Streamlit app that ranks candidate molecules by structural similarity to a lead compound using RDKit Morgan fingerprints and Tanimoto similarity. [Try the app](https://smiles-molecular-matcher.streamlit.app/).

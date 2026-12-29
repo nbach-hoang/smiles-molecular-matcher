@@ -31,7 +31,19 @@ def capture():
         assert len(ranks) == 3 and all(f"Rank #{i}" in row.text for i, row in enumerate(ranks, 1))
         print([row.text for row in ranks])
         panel = browser.find_element(By.CSS_SELECTOR, '[data-testid="stMainBlockContainer"]')
-        browser.execute_script("window.scrollTo(0, 0)")
+        # Frame the inputs and rankings, excluding the toolbar and the next section.
+        browser.execute_script("""
+            const panel = arguments[0];
+            const title = panel.querySelector("h1");
+            const bottom = arguments[1].getBoundingClientRect().bottom;
+            const top = title.getBoundingClientRect().top;
+            panel.style.height = (bottom - top + 56) + "px";
+            panel.style.paddingTop = "24px";
+            panel.style.paddingBottom = "24px";
+            panel.style.overflow = "hidden";
+            panel.style.boxSizing = "border-box";
+            document.querySelector('[data-testid="stHeader"]').style.visibility = "hidden";
+        """, panel, ranks[-1])
         time.sleep(0.5)
         output = ROOT / "docs" / "rankings.png"
         output.parent.mkdir(exist_ok=True)
